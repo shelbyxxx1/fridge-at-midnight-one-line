@@ -15,7 +15,9 @@ LINE = (
 
 
 def main() -> None:
+    # Gate contract: UTF-8, 1-280 characters, not only whitespace.
     assert 1 <= len(LINE) <= 280, len(LINE)
+    assert LINE.strip() == LINE and "\n" not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
